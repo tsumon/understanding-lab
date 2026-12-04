@@ -68,15 +68,16 @@ jobs:
           echo 'packaged=true' >> "$GITHUB_OUTPUT"
           # Publish the version transition or the single reviewed recovery below.
           if [[ "$EVENT_NAME" == push && "$EVENT_REF" == refs/heads/main ]]; then
-            [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]
-            git cat-file -e "$BEFORE_SHA^{commit}"
-            previous_version=$(git show "${BEFORE_SHA}:package.json" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>console.log(JSON.parse(s).version))')
-            if [[ "$previous_version" != '0.2.0' ]]; then
-              echo 'ready=true' >> "$GITHUB_OUTPUT"
-            elif [[ "$previous_version" == '0.2.0' && "$BEFORE_SHA" == 'b1409e598856d279ec4fcd1de7a2d20966d0858f' ]]; then
-              # One immediate successor may recover failed release run 41553128217.
-              # Later same-version pushes do not inherit release intent.
-              echo 'ready=true' >> "$GITHUB_OUTPUT"
+            if [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+              git cat-file -e "$BEFORE_SHA^{commit}"
+              previous_version=$(git show "${BEFORE_SHA}:package.json" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>console.log(JSON.parse(s).version))')
+              if [[ "$previous_version" != '0.2.0' ]]; then
+                echo 'ready=true' >> "$GITHUB_OUTPUT"
+              elif [[ "$previous_version" == '0.2.0' && "$BEFORE_SHA" == 'b1409e598856d279ec4fcd1de7a2d20966d0858f' ]]; then
+                # One immediate successor may recover failed release run 41553128217.
+                # Later same-version pushes do not inherit release intent.
+                echo 'ready=true' >> "$GITHUB_OUTPUT"
+              fi
             fi
           fi
       - name: Upload exact-run release package
