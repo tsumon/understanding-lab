@@ -13,7 +13,7 @@ Start with the local 12-chapter bilingual AI course. It needs no account, API ke
 ### Steps
 
 ```sh
-git clone --branch codex/understanding-lab-mvp https://github.com/tsumon/understanding-lab.git
+git clone https://github.com/tsumon/understanding-lab.git
 cd understanding-lab
 npm ci
 npm run dev

@@ -3,7 +3,6 @@ name: Deploy GitHub Pages
 on:
   push:
     branches:
-      - codex/understanding-lab-mvp
       - main
   workflow_dispatch:
 

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml?query=branch%3Acodex%2Funderstanding-lab-mvp"><img alt="CI" src="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml/badge.svg?branch=codex/understanding-lab-mvp"></a>
+  <a href="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="免登录零Key" src="https://img.shields.io/badge/%E5%85%8D%E7%99%BB%E5%BD%95-%E6%97%A0%E9%9C%80_API_Key-22c55e">
 </p>
@@ -83,7 +83,7 @@
 需要 Node.js 22.12 或更新版本，以及 npm。已验证的版本为 Node 22.23.2 / npm 10.9.8。`better-sqlite3` 含原生模块；若平台没有匹配的预编译文件，安装可能需要本机编译工具。
 
 ```sh
-git clone --branch codex/understanding-lab-mvp https://github.com/tsumon/understanding-lab.git
+git clone https://github.com/tsumon/understanding-lab.git
 cd understanding-lab
 npm ci
 npm run dev

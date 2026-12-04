@@ -67,7 +67,7 @@ jobs:
           cp docs/releases/v0.2.0.md tmp/release-upload/RELEASE_NOTES.md
           echo 'packaged=true' >> "$GITHUB_OUTPUT"
           # Publish the version transition or the single reviewed recovery below.
-          if [[ "$EVENT_NAME" == push && "$EVENT_REF" == refs/heads/codex/understanding-lab-mvp ]]; then
+          if [[ "$EVENT_NAME" == push && "$EVENT_REF" == refs/heads/main ]]; then
             [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]
             git cat-file -e "$BEFORE_SHA^{commit}"
             previous_version=$(git show "${BEFORE_SHA}:package.json" | node -e 'let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>console.log(JSON.parse(s).version))')
@@ -96,7 +96,7 @@ jobs:
     timeout-minutes: 10
     # Same workflow and exact commit: never a PR, workflow_run, or cross-run artifact.
     needs: check
-    if: github.event_name == 'push' && github.repository == 'tsumon/understanding-lab' && github.ref == 'refs/heads/codex/understanding-lab-mvp' && needs.check.outputs.release-ready == 'true'
+    if: github.event_name == 'push' && github.repository == 'tsumon/understanding-lab' && github.ref == 'refs/heads/main' && needs.check.outputs.release-ready == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

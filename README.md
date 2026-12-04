@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml?query=branch%3Acodex%2Funderstanding-lab-mvp"><img alt="CI" src="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml/badge.svg?branch=codex/understanding-lab-mvp"></a>
+  <a href="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/tsumon/understanding-lab/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="No Account or API Key" src="https://img.shields.io/badge/zero_login-no_API_key-22c55e">
 </p>
@@ -83,7 +83,7 @@ Learning works without an account or AI provider. Sending an answer to the optio
 Requires Node.js 22.12 or newer and npm. Node 22.23.2 / npm 10.9.8 were used for the verified setup. `better-sqlite3` includes a native module; on platforms without a matching prebuilt binary, installation may require local build tools.
 
 ```sh
-git clone --branch codex/understanding-lab-mvp https://github.com/tsumon/understanding-lab.git
+git clone https://github.com/tsumon/understanding-lab.git
 cd understanding-lab
 npm ci
 npm run dev
